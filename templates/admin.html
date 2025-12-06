@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师后台 - 学校信息平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="header-content">
+                <h1>学校信息平台</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link">学生查看</a>
+                    <a href="/admin" class="nav-link active">教师后台</a>
+                    <button class="logout-btn" onclick="logout()">退出登录</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main admin-main">
+            <div class="admin-container">
+                <!-- 发布新公告 -->
+                <section class="publish-section">
+                    <h2>发布新公告</h2>
+                    <form id="publishForm" class="publish-form">
+                        <div class="form-group">
+                            <label for="title">标题</label>
+                            <input type="text" id="title" name="title" required placeholder="输入公告标题">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">分类</label>
+                            <select id="category" name="category" required>
+                                <option value="notice">通知</option>
+                                <option value="event">活动</option>
+                                <option value="news">新闻</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="content">内容</label>
+                            <textarea id="content" name="content" required placeholder="输入公告内容" rows="6"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">发布公告</button>
+                    </form>
+                </section>
+
+                <!-- 已发布的公告列表 -->
+                <section class="manage-section">
+                    <h2>已发布的公告</h2>
+                    <div class="published-list" id="publishedList">
+                        <!-- 动态加载 -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2024 学校信息平台 | 教师管理系统</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

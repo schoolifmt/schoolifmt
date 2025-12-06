@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学校信息平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="header-content">
+                <h1>学校信息平台</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link active">学生查看</a>
+                    <a href="/admin" class="nav-link">教师后台</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- 学生页面内容 -->
+        <main class="main">
+            <div class="page-header">
+                <h2>最新公告</h2>
+                <p>校园最新信息一览</p>
+            </div>
+
+            <!-- 过滤选项 -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="notice">通知</button>
+                <button class="filter-btn" data-filter="event">活动</button>
+                <button class="filter-btn" data-filter="news">新闻</button>
+            </div>
+
+            <!-- 公告列表 -->
+            <div class="announcements-list" id="announcementsList">
+                <!-- 动态加载公告 -->
+            </div>
+
+            <!-- 加载中提示 -->
+            <div class="loading" id="loading">
+                <p>加载中...</p>
+            </div>
+
+            <!-- 没有内容提示 -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <p>暂无公告</p>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2024 学校信息平台 | 现代化校园通讯系统</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
